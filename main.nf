@@ -79,23 +79,23 @@ workflow {
         .combine(TWIST_I_UMI_EXTRACTION.out.umi_extracted_fastq_interleaved, by: 0)
         .combine(TWIST_I_UMI_EXTRACTION.out.umi_extracted_bam, by: 0)
     
-    // Align umi-extracted reads to selected reference(s) and build BAM files grouped by UMI
+    // Align umi-extracted reads to selected reference(s)
     TWIST_II_ALIGNMENT (
         alignment_ch
-    )
-
-    // ---------------------------------- Quality Control (UMI) -----------------------------------
-
-    // Collect QC metrics for duplex sequencing data from FGBIO output
-    FGBIO_COLLECT_DUPLEX_SEQ_METRICS (
-        TWIST_II_ALIGNMENT.out.grouped_bam
     )
 
     // --------------------------------------- UMI Collapse ---------------------------------------
 
     // Build final consensus BAM file
     TWIST_III_COLLAPSE (
-        TWIST_II_ALIGNMENT.out.grouped_bam
+        TWIST_II_ALIGNMENT.out.merged_bam
+    )
+
+    // ---------------------------------- Quality Control (UMI) -----------------------------------
+
+    // Collect QC metrics for duplex sequencing data from FGBIO output
+    FGBIO_COLLECT_DUPLEX_SEQ_METRICS (
+        TWIST_III_COLLAPSE.out.grouped_bam
     )
 
     // ------------------------------------ Consensus Assembly ------------------------------------
@@ -152,8 +152,8 @@ workflow {
     publish:
     // core pipeline
     umi_extracted_bam   = TWIST_I_UMI_EXTRACTION.out.umi_extracted_bam
-    grouped_bam         = TWIST_II_ALIGNMENT.out.grouped_bam
-    grouped_hist        = TWIST_II_ALIGNMENT.out.grouped_hist
+    grouped_bam         = TWIST_III_COLLAPSE.out.grouped_bam
+    grouped_hist        = TWIST_III_COLLAPSE.out.grouped_hist
     final_consensus_bam = TWIST_III_COLLAPSE.out.final_consensus_bam
 
     // reference selection
