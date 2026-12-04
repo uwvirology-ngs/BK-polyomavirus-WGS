@@ -1,5 +1,5 @@
 /*
- * Step 3 of the reference_prep subworkflow
+ * Step 4 of the reference_prep subworkflow
  * 
  * Selects reference genomes for which alignment against produces acceptable 
  * coverage and depth statistics by SAMtools.

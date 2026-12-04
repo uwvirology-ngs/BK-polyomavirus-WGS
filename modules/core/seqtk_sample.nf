@@ -1,4 +1,8 @@
+/*
+ * Downsample paired-end reads with SEQTK. 
+ */
 process SEQTK_SAMPLE {
+
     label 'twist'
     label 'process_high'
 

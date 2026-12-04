@@ -17,7 +17,6 @@ process PICARD_SAM_TO_FASTQ {
 
     output:
     tuple val(meta), path("${meta.id}_umi_extracted_i*"),   emit: umi_extracted_fastq_interleaved
-    tuple val(meta), path("${meta.id}_umi_extracted_R*"),   emit: umi_extracted_fastq_paired
 
     script:
     def avail_mem = 8
@@ -32,9 +31,5 @@ process PICARD_SAM_TO_FASTQ {
         I="${unaligned_bam_umi_extracted}" \\
         F="${meta.id}_umi_extracted_interleaved.fastq" \\
         INTERLEAVE=true
-
-    # generate paired fastqs for REVICA-STRM input
-    seqtk seq -1 "${meta.id}_umi_extracted_interleaved.fastq" > "${meta.id}_umi_extracted_R1.fastq"
-    seqtk seq -2 "${meta.id}_umi_extracted_interleaved.fastq" > "${meta.id}_umi_extracted_R2.fastq"
     """
 }

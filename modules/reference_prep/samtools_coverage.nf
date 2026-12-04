@@ -1,5 +1,5 @@
 /* 
- * Step 2 of the reference_prep subworkflow
+ * Step 3 of the reference_prep subworkflow
  *
  * Generates coverage statistics with Samtools
  */

@@ -1,6 +1,7 @@
 /*
  * Modules
  */
+include { SEQTK_SEQ         } from '../modules/reference_prep/seqtk_seq.nf'
 include { BWA_ALIGN_TO_DB   } from '../modules/reference_prep/bwa_align_to_db.nf'
 include { SAMTOOLS_COVERAGE } from '../modules/reference_prep/samtools_coverage.nf'
 include { SELECT_REFERENCES } from '../modules/reference_prep/select_references.nf'
@@ -18,8 +19,12 @@ workflow REFERENCE_PREP {
     db          // path:    file(params.db)
                                                                                    
     main:
+    SEQTK_SEQ (
+        reads_ch
+    )
+
     BWA_ALIGN_TO_DB (
-        reads_ch,
+        SEQTK_SEQ.out.umi_extracted_fastq_paired,
         db
     )
 

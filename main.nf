@@ -68,7 +68,7 @@ workflow {
 
     // Select reference genome(s) by mapping umi-extracted reads to a BKPyV sequence database
     REFERENCE_PREP (
-        TWIST_I_UMI_EXTRACTION.out.umi_extracted_fastq_paired,
+        TWIST_I_UMI_EXTRACTION.out.umi_extracted_fastq_interleaved,
         file(params.db)
     )
 

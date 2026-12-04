@@ -1,5 +1,5 @@
 /*
- * Step 1 of the reference_prep subworkflow
+ * Step 2 of the reference_prep subworkflow
  *
  * Aligns reads to the multifasta database for downstream evaluation 
  * of coverage and depth stats.

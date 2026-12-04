@@ -1,5 +1,5 @@
 /*
- * Step 4 of the reference_prep subworkflow
+ * Step 5 of the reference_prep subworkflow
  *
  * Emits a copy of a particular reference genome for 
  * any set of reads assigned to it. 

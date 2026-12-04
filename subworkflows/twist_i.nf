@@ -30,5 +30,4 @@ workflow TWIST_I_UMI_EXTRACTION {
     unaligned_bam                   = PICARD_FASTQ_TO_SAM.out.unaligned_bam
     umi_extracted_bam               = FGBIO_EXTRACT_UMIS_FROM_BAM.out.umi_extracted_bam
     umi_extracted_fastq_interleaved = PICARD_SAM_TO_FASTQ.out.umi_extracted_fastq_interleaved
-    umi_extracted_fastq_paired      = PICARD_SAM_TO_FASTQ.out.umi_extracted_fastq_paired
 }
