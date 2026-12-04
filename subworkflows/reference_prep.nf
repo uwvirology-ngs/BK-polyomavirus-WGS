@@ -8,7 +8,7 @@ include { SAMTOOLS_FAIDX    } from '../modules/reference_prep/samtools_faidx.nf'
 
 /*
  * Selects acceptable reference genomes among the provided database using 
- * coverage and depth statistics provided by Pandepth. Adds reference 
+ * coverage and depth statistics provided by SAMtools. Adds reference 
  * genome information (ref_info) as a secondary map adjacent to meta. 
  */
 workflow REFERENCE_PREP {        

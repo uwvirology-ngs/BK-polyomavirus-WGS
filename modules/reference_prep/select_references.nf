@@ -2,7 +2,7 @@
  * Step 3 of the reference_prep subworkflow
  * 
  * Selects reference genomes for which alignment against produces acceptable 
- * coverage and depth statistics by Pandepth.
+ * coverage and depth statistics by SAMtools.
  */
 process SELECT_REFERENCES {
 

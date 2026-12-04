@@ -54,10 +54,10 @@ def select_references(
     ) -> tuple:
     """
     Selects acceptable reference genomes as determined by coverage and depth 
-    statistics from Pandepth, then returns a pandas DataFrame with their
+    statistics from Samtools, then returns a pandas DataFrame with their
     information (accession, tag, description)
 
-    :param  covstats:       formatted coverage and depth stats from Pandepth
+    :param  covstats:       formatted coverage and depth stats from Samtools
     :param  min_coverage:   minimum acceptable coverage for selection
     :param  min_depth:      minimum acceptable depth for selection
 
@@ -65,7 +65,7 @@ def select_references(
                 failing references and a simple tsv with the accesion, tag, and 
                 description of each acceptable reference genome.
     """
-    # select reference genomes by minimum coverage and mean_depth per Pandepth
+    # select reference genomes by minimum coverage and mean_depth per Samtools
     filter = (covstats["coverage"] >= min_coverage) & (covstats["meandepth"] >= min_depth)
     covstats_pass = covstats.loc[ filter].copy()
     covstats_fail = covstats.loc[~filter].copy()
@@ -77,7 +77,7 @@ def select_references(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("pandepth", type = str)
+    parser.add_argument("samtools_coverage_output", type = str)
     parser.add_argument("database", type = str)
     parser.add_argument("sample_id", type = str)
     parser.add_argument("--min_coverage", type = int)
@@ -85,8 +85,8 @@ if __name__ == "__main__":
     
     args = parser.parse_args()
 
-    # build covstats from pandepth output and write to disk
-    covstats: pd.DataFrame = build_covstats(args.pandepth, args.database)
+    # build covstats from Samtools output and write to disk
+    covstats: pd.DataFrame = build_covstats(args.samtools_coverage_output, args.database)
     covstats.to_csv(args.sample_id + "_covstats.tsv", sep = '\t', index = False)
 
     # select acceptable reference genomes and write their information to disk
