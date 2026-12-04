@@ -27,7 +27,6 @@ include { SEQTK_SAMPLE                      } from './modules/core/seqtk_sample.
 include { FASTQC                            } from './modules/core/fastqc.nf'
 include { MULTIQC                           } from './modules/core/multiqc.nf'
 include { FGBIO_COLLECT_DUPLEX_SEQ_METRICS  } from './modules/core/fgbio_collect_duplex_seq_metrics'
-include { UMI_QC                            } from './modules/core/umi_qc.nf'
 include { BUILD_ALIGNMENT_SUMMARY           } from './modules/core/build_alignment_summary.nf'
 include { BUILD_RUN_SUMMARY                 } from './modules/core/build_run_summary.nf'
 
@@ -91,17 +90,6 @@ workflow {
     FGBIO_COLLECT_DUPLEX_SEQ_METRICS (
         TWIST_II_ALIGNMENT.out.grouped_bam
     )
-
-    // If a UMI list is provided, build additional QC plots showing UMI distribution
-    if (params.umiInput != null) {
-        umi_qc_ch = TWIST_II_ALIGNMENT.out.grouped_bam
-            .join(TWIST_II_ALIGNMENT.out.grouped_hist, by: [0, 1])
-
-        UMI_QC (
-            umi_qc_ch,
-            file(params.umiInput)
-        )
-    }
 
     // --------------------------------------- UMI Collapse ---------------------------------------
 
@@ -191,7 +179,6 @@ workflow {
     fastqc              = FASTQC.out.fastqc
     multiqc             = MULTIQC.out.multiqc
     duplex_seq_metrics  = FGBIO_COLLECT_DUPLEX_SEQ_METRICS.out.duplex_seq_metrics
-    umi_qc              = params.umiInput ? UMI_QC.out.umi_qc_plots : channel.empty()
     run_summary         = BUILD_RUN_SUMMARY.out.run_summary
 }
 
@@ -226,6 +213,5 @@ output {
     fastqc              { path 'qc/fastqc'                                    }
     multiqc             { path 'qc/multiqc'                                   }
     duplex_seq_metrics  { path 'qc/duplex_seq_metrics'                        }
-    umi_qc              { path 'qc/umi_qc_plots'                              }
     run_summary         { path '.'                                            }
 }
