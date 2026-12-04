@@ -61,7 +61,7 @@ nextflow run main.nf \
 
 ### Integration with Amazon Web Services
 
-A profile is included for execution with [awsbatch](https://docs.seqera.io/nextflow/executor#aws-batch). This profile is tailored to users within the UW's Divison of Infectious Disease Diagnostics, but can be used freely by tuning the resource limits to your HPC specs. 
+A profile is included for execution with [awsbatch](https://docs.seqera.io/nextflow/executor#aws-batch). This profile is tailored to users within the UW's Divison of Infectious Disease Diagnostics, but can be used freely by tuning the resource limits to your specs. 
 
 For reference, here is a minimal example command for execution with awsbatch:
 
@@ -69,7 +69,6 @@ For reference, here is a minimal example command for execution with awsbatch:
 nextflow run uwvirology-ngs/bk-polyomavirus-wgs -r main -latest \
     --input your_samplesheet.csv \
     --output your_output_directory \
-    --sampleTo 2000000 \
     -profile awsbatch \
     -c your_nextflow_aws.config
 ```
@@ -85,21 +84,20 @@ nextflow run uwvirology-ngs/bk-polyomavirus-wgs -r main -latest \
 ### Optional Parameters
 | Parameter | About | Default |
 |---------|---------|---------|
-| `--sampleTo` | maximal reads per FASTQ after downsampling | 1000000 |
-
-### Optional Parameters - Reference Selection
-| Parameter | About | Default |
-|---------|---------|---------|
-| `--db` | multifasta database of reference genomes | /assets/bkv_multi.fa |
-| `--ref_min_depth` | minimum sequencing depth | 3 |
-| `--ref_min_cov` | minimum coverage | 30 |
-
-### Optional Parameters - Variant Calling
-| Parameter | About | Default |
-|---------|---------|---------|
+| `--db` | multifasta database of reference genomes | /assets/database/bkv_multi.fa |
+| `--sampleTo` | maximal reads per FASTQ after downsampling | 2000000 |
+| `--ref_min_depth` | minimum sequencing depth | 10 |
+| `--ref_min_cov` | minimum coverage | 70 |
+| `--ivar_consensus_ini_t` | frequency threshold to call rough consensus base | 0.6 |
+| `--ivar_consensus_ini_q` | quality score to call rough consensus base | 20 |
+| `--ivar_consensus_ini_m` | depth threshold to call rough consensus base | 1 |
+| `--ivar_consensus_fin_t` | frequency threshold to call final consensus base | 0.4 |
+| `--ivar_consensus_fin_q` | quality score to call final consensus base | 20 |
+| `--ivar_consensus_fin_m` | depth threshold to call final consensus base | 3 |
 | `--ivar_variants_t` | minimum frequency threshold to call variants | 0.01 |
 | `--ivar_variants_q` | minimum quality score threshold to count base | 20 |
 | `--ivar_variants_m` | minimum read depth to call variants | 10 |
+| `--cloud_compute` | whether to read the samplesheet as S3 paths | false |
 
 ## Acknowledgements
 
