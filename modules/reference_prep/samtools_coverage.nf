@@ -5,8 +5,8 @@
  */
 process SAMTOOLS_COVERAGE {
 
+    label 'twist'
     label 'process_low'
-    label 'reference_prep'
 
     input: 
     tuple val(meta), path(bam)

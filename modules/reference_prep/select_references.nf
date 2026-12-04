@@ -6,9 +6,9 @@
  */
 process SELECT_REFERENCES {
 
+    container 'community.wave.seqera.io/library/pandas:3.1.2--8cbcfd7185c9f62d'
     label 'process_low'
-    label 'reference_prep'
-    
+
     input:
     tuple val(meta), path(samtools_coverage)
     path(db)

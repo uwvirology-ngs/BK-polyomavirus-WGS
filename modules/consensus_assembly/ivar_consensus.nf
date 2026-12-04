@@ -6,8 +6,8 @@
  */
 process IVAR_CONSENSUS {
 
+    label 'consensus_assembly'
     label 'process_medium'
-    container 'quay.io/biocontainers/ivar:1.4--h6b7c446_1'
 
     input:
     tuple val(meta), val(ref_info), path(bam), path(ref)

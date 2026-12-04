@@ -6,7 +6,7 @@
  */
 process SEQTK_SEQ {
 
-    label 'twist'
+    container 'community.wave.seqera.io/library/seqtk:1.5--5052f9b67c64bb28'
     label 'process_medium'
 
     input:

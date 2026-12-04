@@ -3,7 +3,8 @@
  */
 process BUILD_ALIGNMENT_SUMMARY {
 
-    container 'community.wave.seqera.io/library/samtools_bc:9dec48711c1b0246'
+    // using a custom container for the bc bash utility. samtools version is: 1.15.1
+    container 'community.wave.seqera.io/library/samtools_bc:375a00bf66921ca2'
     label 'process_low'
 
     input:

@@ -6,8 +6,8 @@
  */
 process BWA_ALIGN_TO_DB {
 
+    label 'twist'
     label 'process_high'
-    label 'reference_prep'
 
     input:
     tuple val(meta), path(fastqs)

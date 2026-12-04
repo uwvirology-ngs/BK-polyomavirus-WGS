@@ -6,8 +6,8 @@
  */
 process SAMTOOLS_FAIDX {
 
+    label 'twist'
     label 'process_single'
-    label 'reference_prep'
 
     input:
     tuple val(meta), val(ref_info)

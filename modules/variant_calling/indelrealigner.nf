@@ -5,8 +5,8 @@
  */
 process GATK_INDELREALIGNER {
 
+    label 'variant_calling'
     label 'process_medium'
-    container 'community.wave.seqera.io/library/gatk_samtools:5773d856edb307d7'
 
     input:
     tuple val(meta), val(ref_info), path(ref), path(bam), path(bai), path(intervals)

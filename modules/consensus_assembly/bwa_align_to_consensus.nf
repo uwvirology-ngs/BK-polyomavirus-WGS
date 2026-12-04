@@ -5,8 +5,8 @@
  */
 process BWA_ALIGN_TO_CONSENSUS {
 
+    label 'consensus_assembly'
     label 'process_high'
-    container 'quay.io/epil02/revica-strm:0.0.5'
 
     input:
     tuple val(meta), val(ref_info), path(reads), path(consensus_fa)

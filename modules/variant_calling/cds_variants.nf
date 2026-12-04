@@ -5,8 +5,8 @@
  */
 process CDS_VARIANTS {
 
+    label 'variant_calling'
     label 'process_medium'
-    container 'quay.io/jefffurlong/ivar:1.4.4'
 
     input:
     tuple val(meta), val(ref_info), path(ref), path(bam), path(bai), path(gff), val(genomic_region)

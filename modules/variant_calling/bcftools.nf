@@ -5,8 +5,8 @@
  */
 process BCFTOOLS {
 
+    label 'variant_calling'
     label 'process_medium'
-    container 'community.wave.seqera.io/library/bcftools:1.25--642ca8fc61ec2de8'
 
     input:
     tuple val(meta), val(ref_info), path(ref), path(input_bam)

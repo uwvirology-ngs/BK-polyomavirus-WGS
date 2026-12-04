@@ -5,8 +5,8 @@
  */
 process PICARD_ADDORREPLACEREADGROUPS {
 
+    label 'variant_calling'
     label 'process_low'
-    container 'quay.io/biocontainers/picard:3.3.0--hdfd78af_0'
 
     input:
     tuple val(meta), val(ref_info), path(ref), path(input_bam)

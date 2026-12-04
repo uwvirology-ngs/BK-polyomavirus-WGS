@@ -3,8 +3,8 @@
  */
 process FASTQC {
 
+    container 'community.wave.seqera.io/library/fastqc:0.13.0--2c4c602b2f8488b1'
     label 'process_low'
-    container 'community.wave.seqera.io/library/fastqc:0.12.1--9971ea336a9eddae'
 
     input:
     tuple val(meta), path(reads)
