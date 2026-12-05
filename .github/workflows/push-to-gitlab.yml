@@ -1,0 +1,23 @@
+name: Sync to GitLab Mirror
+
+on: [push, delete, workflow_dispatch]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Add GitLab remote
+        env:
+          TOKEN: ${{ secrets.GITLAB_MIRROR_WRITE_TOKEN }}
+        run: git remote add gitlab "https://oauth2:${TOKEN}@gitlab.labmed.uw.edu/virology/BK-polyomavirus-WGS.git"
+      
+      - name: Sync branches
+        run: git push gitlab --force --prune "refs/remotes/origin/*:refs/heads/*"
+      
+      - name: Sync tags
+        run: git push gitlab --force --prune "refs/tags/*:refs/tags/*"
